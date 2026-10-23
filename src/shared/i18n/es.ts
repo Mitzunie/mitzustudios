@@ -23,6 +23,20 @@ export const es = {
     content:
       'Desarrollador full-stack especializado en construir soluciones digitales con Next.js, React y Node.js. Transformo ideas en productos funcionales, rápidos y con diseño cuidado. Cada proyecto lo abordo con el mismo objetivo: que funcione bien, se vea bien y le aporte valor real a tu negocio.',
   },
+  msProducts: {
+    title: 'Descubre el universo MS',
+    subtitle: 'Un parque para explorar. Más razones para volver a tu comercio favorito.',
+    experience: {
+      description:
+        'Entra al juego y recorre un parque donde nuestros socios y proyectos son parte de la aventura. Descubre el universo de MitzuStudios mientras exploras.',
+      cta: 'Explorar MS Experience',
+    },
+    rewards: {
+      description:
+        'Haz que tus clientes vuelvan. Ayudamos a comercios en Chile a ofrecer programas de recompensas con puntos o sellos, para que cada visita cuente.',
+      cta: 'Conocer MS Rewards',
+    },
+  },
   services: {
     title: 'Servicios',
     subtitle: 'Lo que puedo hacer por ti y tu negocio',

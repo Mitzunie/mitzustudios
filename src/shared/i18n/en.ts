@@ -23,6 +23,20 @@ export const en = {
     content:
       'Full-stack developer specialized in building digital solutions with Next.js, React, and Node.js. I turn ideas into functional, fast, and well-designed products. Every project has the same goal: to work well, look good, and bring real value to your business.',
   },
+  msProducts: {
+    title: 'Discover the MS universe',
+    subtitle: 'A park to explore. More reasons to return to your favorite store.',
+    experience: {
+      description:
+        'Enter the game and explore a park where our partners and projects are part of the adventure. Discover the MitzuStudios universe as you play.',
+      cta: 'Explore MS Experience',
+    },
+    rewards: {
+      description:
+        'Give your customers a reason to return. We help businesses in Chile offer rewards programs with points or stamps, making every visit count.',
+      cta: 'Discover MS Rewards',
+    },
+  },
   services: {
     title: 'Services',
     subtitle: 'What I can do for you and your business',

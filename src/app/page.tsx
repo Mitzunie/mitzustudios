@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/shared/Navbar'
 import { Footer } from '@/components/shared/Footer'
 import { HeroSection } from '@/components/landing/HeroSection'
-import { AboutSection } from '@/components/landing/AboutSection'
+import { MSProductsSection } from '@/components/landing/MSProductsSection'
 import { ServicesSection } from '@/components/landing/ServicesSection'
 import { ProjectsSection } from '@/components/landing/ProjectsSection'
 import { BlogSection } from '@/components/landing/BlogSection'
@@ -16,7 +16,7 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
-        <AboutSection />
+        <MSProductsSection />
         <ServicesSection />
         <ProjectsSection />
         <BlogSection />
