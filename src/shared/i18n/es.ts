@@ -21,7 +21,7 @@ export const es = {
   about: {
     title: 'Sobre Mí',
     content:
-      'Desarrollador full-stack especializado en construir soluciones digitales con Next.js, React y Node.js. Transformo ideas en productos funcionales, rápidos y con diseño cuidado. Cada proyecto lo abordo con el mismo objetivo: que funcione bien, se vea bien y le aporte valor real a tu negocio.',
+      'Soy estudiante de Ingeniería en Desarrollo de Software y desarrollo proyectos web con Next.js, React y Node.js. Me interesa transformar ideas en productos funcionales, rápidos y con diseño cuidado mientras sigo creciendo como profesional.',
   },
   msProducts: {
     title: 'Descubre el universo MS',
@@ -407,7 +407,7 @@ export const es = {
       title: 'Sobre Mí',
       subtitle: 'Conoce más sobre mi trayectoria y mi forma de trabajar',
       intro:
-        'Soy Vicente Valdés, desarrollador full-stack y fundador de MitzuStudios. Llevo años transformando ideas en productos digitales funcionales, rápidos y con diseño cuidado.',
+        'Soy estudiante de Ingeniería en Desarrollo de Software y estoy construyendo mi experiencia mediante proyectos web funcionales, rápidos y con diseño cuidado. MitzuStudios nace como un espacio para aprender, crear y ayudar a convertir ideas en productos digitales.',
       focus: {
         title: 'Mi Enfoque',
         items: [

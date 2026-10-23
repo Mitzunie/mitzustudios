@@ -21,7 +21,7 @@ export const en = {
   about: {
     title: 'About Me',
     content:
-      'Full-stack developer specialized in building digital solutions with Next.js, React, and Node.js. I turn ideas into functional, fast, and well-designed products. Every project has the same goal: to work well, look good, and bring real value to your business.',
+      'I am a Software Development Engineering student building web projects with Next.js, React, and Node.js. I enjoy turning ideas into functional, fast, and well-designed products while continuing to grow as a professional.',
   },
   msProducts: {
     title: 'Discover the MS universe',
@@ -404,7 +404,7 @@ export const en = {
       title: 'About Me',
       subtitle: 'Learn more about my journey and how I work',
       intro:
-        'I am Vicente Valdés, a full-stack developer and founder of MitzuStudios. I have spent years turning ideas into functional, fast, and well-designed digital products.',
+        'I am a Software Development Engineering student building my experience through functional, fast, and well-designed web projects. MitzuStudios is a space to learn, create, and help turn ideas into digital products.',
       focus: {
         title: 'My Approach',
         items: [

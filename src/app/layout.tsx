@@ -4,6 +4,7 @@ import Script from 'next/script'
 import { GoogleAnalytics } from '@/components/shared/GoogleAnalytics'
 import { SessionProvider } from '@/components/shared/SessionProvider'
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/landing/JsonLd'
+import { AnimatedBackground } from '@/components/shared/AnimatedBackground'
 import './globals.css'
 
 const GTM_ID = 'GTM-TWTZBHR3'
@@ -54,7 +55,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
-        <SessionProvider>{children}</SessionProvider>
+        <AnimatedBackground />
+        <div className="relative z-10">
+          <SessionProvider>{children}</SessionProvider>
+        </div>
         {process.env.NODE_ENV === 'production' && <GoogleAnalytics />}
         {process.env.NODE_ENV === 'production' && <SpeedInsights />}
         <OrganizationJsonLd />

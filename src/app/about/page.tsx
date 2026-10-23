@@ -8,7 +8,8 @@ import { es } from '@/shared'
 
 export const metadata: Metadata = {
   title: 'Sobre Mí',
-  description: 'Conoce más sobre Vicente Valdés y MitzuStudios. Desarrollador full-stack apasionado por crear soluciones digitales de calidad.',
+  description:
+    'Conoce más sobre MitzuStudios y su enfoque como espacio de aprendizaje y desarrollo de proyectos web.',
 }
 
 const t = es.pages.about
@@ -25,7 +26,7 @@ export default function AboutPage() {
             <div className="mx-auto mb-16 max-w-3xl text-center">
               <SectionAnimation animation="fadeIn">
                 <h1 className="neo-section-title mb-4">{t.title}</h1>
-                <p className="text-muted-foreground text-lg font-bold uppercase tracking-wide">
+                <p className="text-muted-foreground text-lg font-bold tracking-wide uppercase">
                   {t.subtitle}
                 </p>
               </SectionAnimation>
@@ -35,7 +36,7 @@ export default function AboutPage() {
               <SectionAnimation animation="fadeIn" threshold={0.2}>
                 <div className="neo-card bg-card flex flex-col items-start gap-6 p-8 md:flex-row md:items-center">
                   <Code2 className="text-primary h-16 w-16 shrink-0" />
-                  <p className="text-foreground text-lg font-bold leading-relaxed uppercase tracking-wide">
+                  <p className="text-foreground text-lg leading-relaxed font-bold tracking-wide uppercase">
                     {t.intro}
                   </p>
                 </div>
@@ -52,7 +53,7 @@ export default function AboutPage() {
                           <div className="bg-primary text-primary-foreground neo-border shrink-0 p-3">
                             <Icon className="h-6 w-6" />
                           </div>
-                          <p className="text-foreground pt-1 font-bold uppercase tracking-wide">
+                          <p className="text-foreground pt-1 font-bold tracking-wide uppercase">
                             {item}
                           </p>
                         </div>
@@ -69,7 +70,7 @@ export default function AboutPage() {
                     {t.tech.items.map((tech) => (
                       <span
                         key={tech}
-                        className="neo-border bg-card text-foreground px-5 py-3 font-bold uppercase tracking-wide"
+                        className="neo-border bg-card text-foreground px-5 py-3 font-bold tracking-wide uppercase"
                       >
                         {tech}
                       </span>
@@ -82,13 +83,13 @@ export default function AboutPage() {
             <div className="mt-24 text-center">
               <Link
                 href="/#contact"
-                className="neo-button neo-button-primary neo-shadow-sm mr-4 inline-flex items-center gap-2 px-8 py-3 text-base font-bold uppercase tracking-wide"
+                className="neo-button neo-button-primary neo-shadow-sm mr-4 inline-flex items-center gap-2 px-8 py-3 text-base font-bold tracking-wide uppercase"
               >
                 {t.cta}
               </Link>
               <Link
                 href="/"
-                className="neo-button neo-button-secondary neo-shadow-sm mt-4 inline-flex items-center gap-2 px-8 py-3 text-base font-bold uppercase tracking-wide md:mt-0"
+                className="neo-button neo-button-secondary neo-shadow-sm mt-4 inline-flex items-center gap-2 px-8 py-3 text-base font-bold tracking-wide uppercase md:mt-0"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Volver al inicio
