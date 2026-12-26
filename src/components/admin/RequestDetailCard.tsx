@@ -29,7 +29,7 @@ export function RequestDetailCard({ request, onToggleStatus }: RequestDetailCard
           </div>
           <div>
             <p className="text-muted-foreground text-sm font-bold uppercase tracking-wide">{t.admin.requests.table.phone}</p>
-            <p className="font-black uppercase tracking-wide">{request.clientPhone}</p>
+            <p className="font-black uppercase tracking-wide">{request.clientPhone || '—'}</p>
           </div>
           <div>
             <p className="text-muted-foreground text-sm font-bold uppercase tracking-wide">{t.admin.requests.table.status}</p>

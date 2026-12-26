@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma, QuoteStatus } from '@/lib/db'
 import { requireAdmin } from '@/lib/auth'
-import { resend } from '@/lib/resend'
+import { escapeHtml, resend } from '@/lib/resend'
 
 const VALID_STATUSES = ['PENDING', 'APPROVED', 'PAID', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED']
 
@@ -141,11 +141,11 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
                 <h1 style="color: #4A0E8F; font-size: 24px; margin: 0;">MitzuStudios</h1>
                 <p style="color: #6b7280; font-size: 14px;">Desarrollo Web Profesional</p>
               </div>
-              <h2 style="color: #111827;">Hola ${quote.clientName},</h2>
+              <h2 style="color: #111827;">Hola ${escapeHtml(quote.clientName)},</h2>
               <p>Hemos recibido tu pago. Aquí está tu comprobante:</p>
               <div style="background: #f3eefb; border: 1px solid #4A0E8F; border-radius: 8px; padding: 20px; margin: 20px 0;">
                 <p style="font-size: 12px; color: #4A0E8F; font-weight: bold; margin: 0 0 4px;">ESTADO: PAGADA - PENDIENTE DE DESARROLLO</p>
-                <h3 style="margin: 0 0 8px; color: #111827;">${quote.concept}</h3>
+                <h3 style="margin: 0 0 8px; color: #111827;">${escapeHtml(quote.concept)}</h3>
                 <p style="font-size: 28px; font-weight: bold; margin: 0; color: #111827;">
                   $${Number(quote.totalAmount).toLocaleString('en-US', { minimumFractionDigits: 2 })} USD
                 </p>
@@ -153,7 +153,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
               <p style="color: #6b7280; font-size: 13px;">
                 Pronto nos pondremos en contacto para comenzar con el desarrollo.
                 Si tienes alguna duda, responde a este correo o escríbenos a
-                <a href="mailto:team@mitzustudios.online" style="color: #4A0E8F; font-weight: bold;">team@mitzustudios.online</a>.
+                <a href="mailto:team@mitzustudios.com" style="color: #4A0E8F; font-weight: bold;">team@mitzustudios.com</a>.
               </p>
               <hr style="border: 1px solid #e5e7eb; margin: 24px 0;" />
               <p style="color: #6b7280; font-size: 12px; text-align: center;">
@@ -180,11 +180,11 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
                 <h1 style="color: #4A0E8F; font-size: 24px; margin: 0;">MitzuStudios</h1>
                 <p style="color: #6b7280; font-size: 14px;">Desarrollo Web Profesional</p>
               </div>
-              <h2 style="color: #111827;">Hola ${quote.clientName},</h2>
+              <h2 style="color: #111827;">Hola ${escapeHtml(quote.clientName)},</h2>
               <p>¡Tu proyecto ha sido completado con éxito!</p>
               <div style="background: #f3eefb; border: 1px solid #4A0E8F; border-radius: 8px; padding: 20px; margin: 20px 0;">
                 <p style="font-size: 12px; color: #4A0E8F; font-weight: bold; margin: 0 0 4px;">ESTADO: FINALIZADO - COMPLETADO</p>
-                <h3 style="margin: 0 0 8px; color: #111827;">${quote.concept}</h3>
+                <h3 style="margin: 0 0 8px; color: #111827;">${escapeHtml(quote.concept)}</h3>
                 <p style="font-size: 18px; font-weight: bold; margin: 0; color: #111827;">
                   Total: $${Number(quote.totalAmount).toLocaleString('en-US', { minimumFractionDigits: 2 })} USD
                 </p>
@@ -192,7 +192,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
               <p style="color: #6b7280; font-size: 13px;">
                 Gracias por confiar en nosotros. Esperamos que el resultado sea de tu agrado.
                 Si tienes alguna duda o necesitas soporte adicional, responde a este correo o escríbenos a
-                <a href="mailto:team@mitzustudios.online" style="color: #4A0E8F; font-weight: bold;">team@mitzustudios.online</a>.
+                <a href="mailto:team@mitzustudios.com" style="color: #4A0E8F; font-weight: bold;">team@mitzustudios.com</a>.
               </p>
               <hr style="border: 1px solid #e5e7eb; margin: 24px 0;" />
               <p style="color: #6b7280; font-size: 12px; text-align: center;">

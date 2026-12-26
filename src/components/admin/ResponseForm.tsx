@@ -22,7 +22,7 @@ export function ResponseForm({
 }: ResponseFormProps) {
   const t = useTranslations()
   const [content, setContent] = useState('')
-  const [channel, setChannel] = useState<Channel>('WHATSAPP')
+  const [channel, setChannel] = useState<Channel>(clientPhone ? 'WHATSAPP' : 'EMAIL')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
 
@@ -71,8 +71,10 @@ export function ResponseForm({
         <button
           type="button"
           onClick={() => setChannel('WHATSAPP')}
+          disabled={!clientPhone}
+          title={clientPhone ? undefined : 'No dejó teléfono'}
           className={cn(
-            'neo-border flex items-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wide transition-colors',
+            'neo-border flex items-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-40',
             channel === 'WHATSAPP'
               ? 'border-green-500 bg-green-500/10 text-green-500 neo-shadow-sm'
               : 'bg-secondary/50 text-muted-foreground border-border hover:bg-secondary',

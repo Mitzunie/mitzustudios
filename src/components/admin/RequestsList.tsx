@@ -151,7 +151,7 @@ export function RequestsList() {
                   <td className="px-4 py-3 font-black uppercase tracking-wide text-sm">{req.clientName}</td>
                   <td className="text-muted-foreground px-4 py-3 font-bold uppercase tracking-wide text-xs">{req.clientEmail}</td>
                   <td className="text-muted-foreground hidden px-4 py-3 font-bold uppercase tracking-wide text-xs md:table-cell">
-                    {req.clientPhone}
+                    {req.clientPhone || '—'}
                   </td>
                   <td className="text-muted-foreground hidden px-4 py-3 font-bold uppercase tracking-wide text-xs lg:table-cell">
                     {req.projectType}

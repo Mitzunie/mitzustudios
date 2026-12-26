@@ -14,7 +14,11 @@ export const PROJECT_TYPE_LABELS: Record<string, string> = {
 const baseFields = {
   clientName: z.string().min(1, 'El nombre es requerido').max(100),
   clientEmail: z.string().email('Email inválido'),
-  clientPhone: z.string().min(7, 'Teléfono inválido').max(20, 'Teléfono inválido'),
+  // Opcional: vacío o un teléfono completo
+  clientPhone: z
+    .string()
+    .max(20, 'Teléfono inválido')
+    .refine((phone) => phone === '' || phone.length >= 7, 'Teléfono inválido'),
   projectType: z.enum(PROJECT_TYPES, {
     errorMap: () => ({ message: 'Selecciona un tipo de proyecto' }),
   }),

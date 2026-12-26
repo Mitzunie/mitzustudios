@@ -1,12 +1,24 @@
 'use client'
 
-import { Moon } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
+import { useTranslations } from '@/hooks/useTranslations'
+import { useThemeStore } from '@/stores/theme'
 
 export function ThemeToggle() {
+  const t = useTranslations()
+  const toggle = useThemeStore((s) => s.toggle)
+
+  // Los dos iconos van siempre: el CSS muestra el que toca, sin esperar a React.
   return (
-    <span className="text-muted-foreground flex items-center gap-2 px-3 py-2 text-sm">
-      <Moon className="h-4 w-4" />
-      <span className="hidden sm:inline">Oscuro</span>
-    </span>
+    <button
+      type="button"
+      onClick={toggle}
+      className="nv-icon"
+      aria-label={t.mundos.changeTheme}
+      title={t.mundos.changeTheme}
+    >
+      <Sun className="ic-sun h-5 w-5" aria-hidden="true" />
+      <Moon className="ic-moon h-5 w-5" aria-hidden="true" />
+    </button>
   )
 }

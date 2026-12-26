@@ -438,7 +438,7 @@ export async function generateQuotePdf(
   })
 
   t(
-    'www.mitzustudios.online',
+    'www.mitzustudios.com',
     PAGE_W - MARGIN,
     footerY + 15,
     {
@@ -449,7 +449,7 @@ export async function generateQuotePdf(
   )
 
   t(
-    'team@mitzustudios.online',
+    'team@mitzustudios.com',
     PAGE_W - MARGIN,
     footerY - 2,
     {

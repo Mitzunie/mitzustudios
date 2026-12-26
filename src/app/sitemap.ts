@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { prisma, withDatabaseFallback } from '@/lib/db'
+import { SITE } from '@/shared/site'
 
-const BASE_URL = 'https://mitzustudios.online'
+const BASE_URL = SITE.url
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, posts] = await Promise.all([

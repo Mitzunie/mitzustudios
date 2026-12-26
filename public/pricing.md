@@ -31,4 +31,4 @@ All prices in USD. Custom quotes provided within 48 hours.
 - Price: $50-150 USD/month
 - Includes: Updates, backups, monitoring, small fixes
 
-Contact: team@mitzustudios.online for a free quote.
+Contact: team@mitzustudios.com for a free quote.

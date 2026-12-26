@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { contactFormSchema, contactSchema, PROJECT_TYPES, PROJECT_TYPE_LABELS } from '../../schemas/contact'
+import {
+  contactFormSchema,
+  contactSchema,
+  PROJECT_TYPES,
+  PROJECT_TYPE_LABELS,
+} from '../../schemas/contact'
 
 describe('contactFormSchema', () => {
   const validData = {
@@ -43,6 +48,10 @@ describe('contactFormSchema', () => {
     it('rechaza clientEmail vacío', () => {
       const result = contactFormSchema.safeParse({ ...validData, clientEmail: '' })
       expect(result.success).toBe(false)
+    })
+
+    it('acepta clientPhone vacío, porque es opcional', () => {
+      expect(contactFormSchema.safeParse({ ...validData, clientPhone: '' }).success).toBe(true)
     })
 
     it('rechaza clientPhone con menos de 7 caracteres', () => {

@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
-import Image from 'next/image'
-import { prisma } from '@/lib/db'
-import { Navbar } from '@/components/shared/Navbar'
-import { Footer } from '@/components/shared/Footer'
+import { Shell } from '@/components/mundos/Shell'
 import { MarkdownRenderer } from '@/components/shared/MarkdownRenderer'
-import { es, en } from '@/shared'
+import { prisma } from '@/lib/db'
+import { darkWorldStyle, formatDate } from '@/lib/project-view'
+import { en, es } from '@/shared'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +33,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
   const post = await prisma.post.findUnique({
     where: { slug, published: true },
     include: {
-      author: { select: { id: true, name: true, image: true } },
+      author: { select: { name: true } },
     },
   })
 
@@ -42,76 +41,65 @@ export default async function PostDetailPage({ params }: PostPageProps) {
     notFound()
   }
 
+  const others = await prisma.post.findMany({
+    where: { published: true, locale: post.locale },
+    orderBy: { createdAt: 'desc' },
+    select: { slug: true, title: true },
+  })
+  const index = Math.max(
+    0,
+    others.findIndex((p) => p.slug === slug),
+  )
+  const next = others[(index + 1) % others.length]
   const dict = post.locale === 'en' ? en : es
-  const dateLocale = post.locale === 'en' ? 'en-US' : 'es-CL'
 
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen pt-16">
-        <article className="container-custom mx-auto px-4 py-24">
-          <Link
-            href={post.locale === 'en' ? '/blog?locale=en' : '/blog'}
-            className="text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {dict.blog.backToBlog}
-          </Link>
-
-          <div className="mx-auto max-w-3xl">
-            <header className="mb-12">
-              {post.imageUrl && (
-                <div className="relative mb-8 aspect-video w-full overflow-hidden neo-border">
-                  <Image
-                    src={post.imageUrl}
-                    alt={post.title}
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
+    <Shell>
+      <article lang={post.locale}>
+        <header className={`ph ${post.imageUrl ? '' : 'no-pic'}`} style={darkWorldStyle(index)}>
+          {post.imageUrl && (
+            <>
+              <Image
+                src={post.imageUrl}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+              <span className="ph-shade" aria-hidden="true" />
+            </>
+          )}
+          <div className="ph-in h">
+            <Link href={post.locale === 'en' ? '/blog?locale=en' : '/blog'} className="back">
+              {dict.blog.backToBlog}
+            </Link>
+            <h1>{post.title}</h1>
+            <p>
+              {post.author.name && (
+                <>
+                  {dict.blog.by.charAt(0).toUpperCase() + dict.blog.by.slice(1)} {post.author.name}
+                  {', '}
+                </>
               )}
-
-              <h1 className="neo-section-title mb-4 text-4xl">{post.title}</h1>
-
-              <div className="text-muted-foreground flex items-center gap-2 text-sm font-bold uppercase tracking-wide">
-                <span>
-                  {dict.blog.by} {post.author.name || '—'}
-                </span>
-                <span>·</span>
-                <span>
-                  {dict.blog.publishedOn}{' '}
-                  {new Date(post.createdAt).toLocaleDateString(dateLocale, {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </span>
-              </div>
-
-              {post.excerpt && (
-                <p className="text-muted-foreground mt-6 text-lg font-bold uppercase tracking-wide">
-                  {post.excerpt}
-                </p>
-              )}
-            </header>
-
-            <div className="prose prose-invert prose-lg max-w-none">
-              <MarkdownRenderer content={post.content} />
-            </div>
-
-            <div className="mt-16 text-center">
-              <Link
-                href="/"
-                className="neo-button neo-button-secondary neo-shadow-sm inline-flex items-center gap-2 px-8 py-3 text-base font-bold uppercase tracking-wide"
-              >
-                Volver al inicio
-              </Link>
-            </div>
+              <time dateTime={post.createdAt.toISOString()}>
+                {formatDate(post.createdAt, post.locale)}
+              </time>
+            </p>
           </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+        </header>
+        <div className="ar">
+          <MarkdownRenderer content={post.content} />
+        </div>
+      </article>
+      {next && next.slug !== slug && (
+        <div className="next-sec" lang={post.locale}>
+          <Link href={`/blog/${next.slug}`} className="tm-wrap next pj rv">
+            <span>{dict.mundos.blog.next}</span>
+            <strong>{next.title}</strong>
+          </Link>
+        </div>
+      )}
+    </Shell>
   )
 }

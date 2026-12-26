@@ -45,6 +45,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       )
     }
 
+    if (channel === 'WHATSAPP' && !serviceRequest.clientPhone) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: { code: 'VALIDATION_ERROR', message: 'No dejó teléfono: respóndele por email' },
+        },
+        { status: 400 },
+      )
+    }
+
     // Create the response in DB
     const response = await prisma.response.create({
       data: {

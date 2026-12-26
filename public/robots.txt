@@ -28,4 +28,4 @@ Allow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://mitzustudios.online/sitemap.xml
+Sitemap: https://www.mitzustudios.com/sitemap.xml

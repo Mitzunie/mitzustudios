@@ -270,7 +270,7 @@ textarea.neo-input {
   box-shadow: none;
 }
 
-/* ===== Fondo animado (landing + páginas de error) ===== */
+/* ===== Fondo animado (panel y /nfc) ===== */
 .ms-bg-grid {
   background-image:
     linear-gradient(rgba(124, 58, 237, 0.14) 2px, transparent 2px),
@@ -298,65 +298,3 @@ textarea.neo-input {
   50%      { transform: translateY(-28px) rotate(8deg); }
 }
 @keyframes ms-spin { to { transform: rotate(360deg); } }
-
-/* ===== Páginas de error (500 / 404) ===== */
-.ms-enter { animation: ms-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
-@keyframes ms-pop {
-  from { transform: translate(-12px, 12px) scale(0.95); opacity: 0; }
-}
-
-/* Texto glitch */
-.ms-glitch {
-  position: relative;
-  isolation: isolate; /* evita que la capa -1 quede detrás de la tarjeta */
-}
-.ms-glitch::before,
-.ms-glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-}
-.ms-glitch::before {
-  color: var(--color-primary);
-  transform: translate(4px, 4px);
-  z-index: -1;
-}
-.ms-glitch::after {
-  color: var(--glitch-color, var(--color-neo-light));
-  clip-path: inset(0 0 55% 0);
-  animation: ms-glitch-shift 2.5s steps(1) infinite;
-}
-.ms-glitch-danger { --glitch-color: var(--color-destructive); }
-
-@keyframes ms-glitch-shift {
-  0%, 100% { transform: translate(0); }
-  10% { transform: translate(-6px, 2px); }
-  20% { transform: translate(5px, -2px); }
-  30% { transform: translate(0); }
-  70% { transform: translate(6px, 3px); }
-  80% { transform: translate(-4px, -3px); }
-}
-
-/* Cinta animada */
-.ms-tape {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--tape-a, var(--color-background)) 0 14px,
-    var(--tape-b, var(--color-primary)) 14px 28px
-  );
-  background-size: 40px 40px;
-  animation: ms-tape-move 1s linear infinite;
-}
-.ms-tape-danger { --tape-b: var(--color-destructive); }
-@keyframes ms-tape-move { to { background-position: 40px 0; } }
-
-/* Cursor y loader del 404 */
-.ms-nf-cursor { animation: ms-nf-blink 1s steps(1) infinite; }
-@keyframes ms-nf-blink { 50% { opacity: 0; } }
-
-.ms-nf-loader { animation: ms-nf-flip 1s ease-in-out infinite; }
-@keyframes ms-nf-flip {
-  0%   { transform: rotate(0deg) scale(1); }
-  50%  { transform: rotate(180deg) scale(0.7); }
-  100% { transform: rotate(360deg) scale(1); }
-}

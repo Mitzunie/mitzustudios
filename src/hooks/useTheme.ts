@@ -1,11 +1,12 @@
 'use client'
 
+import { useEffect } from 'react'
 import { useThemeStore } from '@/stores/theme'
 
 export function useTheme() {
-  const theme = useThemeStore((s) => s.theme)
-  const setTheme = useThemeStore((s) => s.setTheme)
-  const toggle = useThemeStore((s) => s.toggle)
+  const { theme, setTheme, toggle, sync } = useThemeStore()
+
+  useEffect(() => sync(), [sync])
 
   return { theme, setTheme, toggle, isDark: theme === 'dark' }
 }

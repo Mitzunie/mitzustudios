@@ -3,19 +3,17 @@ export function OrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'MitzuStudios',
-    url: 'https://mitzustudios.online',
-    logo: 'https://mitzustudios.online/logo.png',
+    url: 'https://www.mitzustudios.com',
+    logo: 'https://www.mitzustudios.com/mundos/m-violeta.webp',
     description:
       'Desarrollo web profesional. Transformamos ideas en software. Landing pages, e-commerce, aplicaciones web y más.',
-    email: 'team@mitzustudios.online',
+    email: 'team@mitzustudios.com',
     foundingDate: '2024',
     founder: {
       '@type': 'Person',
       name: 'Mitzunie',
     },
-    sameAs: [
-      'https://github.com/Mitzunie',
-    ],
+    sameAs: ['https://github.com/Mitzunie', 'https://instagram.com/mitzustudios'],
     offers: [
       {
         '@type': 'Offer',
@@ -54,7 +52,7 @@ export function WebSiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'MitzuStudios',
-    url: 'https://mitzustudios.online',
+    url: 'https://www.mitzustudios.com',
     description:
       'Desarrollo web a medida. Landing pages, e-commerce, aplicaciones web, APIs y rediseño.',
     inLanguage: ['es', 'en'],
@@ -62,7 +60,7 @@ export function WebSiteJsonLd() {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: 'https://mitzustudios.online/?q={search_term_string}',
+        urlTemplate: 'https://www.mitzustudios.com/?q={search_term_string}',
       },
       'query-input': 'required name=search_term_string',
     },

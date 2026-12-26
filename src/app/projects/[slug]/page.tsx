@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft } from 'lucide-react'
-import Image from 'next/image'
-import { prisma } from '@/lib/db'
-import { Navbar } from '@/components/shared/Navbar'
-import { Footer } from '@/components/shared/Footer'
+import { Cover } from '@/components/mundos/Cover'
+import { ProjectButtons, TechList } from '@/components/mundos/ProjectParts'
+import { Shell } from '@/components/mundos/Shell'
+import { Tx } from '@/components/mundos/Tx'
 import { MarkdownRenderer } from '@/components/shared/MarkdownRenderer'
-import { es } from '@/shared'
+import { prisma } from '@/lib/db'
+import { parseTitle, splitTechnologies, worldStyle } from '@/lib/project-view'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,88 +24,84 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return {}
 
   return {
-    title: project.title,
+    title: parseTitle(project.title).name,
     description: project.description,
   }
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const { slug } = await params
-  const project = await prisma.project.findUnique({
-    where: { slug, status: 'PUBLISHED' },
-    include: { technologies: true },
-  })
+  const [project, published] = await Promise.all([
+    prisma.project.findUnique({
+      where: { slug, status: 'PUBLISHED' },
+      include: { technologies: true },
+    }),
+    // El lugar en la lista define el color y cuál es el siguiente
+    prisma.project.findMany({
+      where: { status: 'PUBLISHED' },
+      orderBy: { createdAt: 'desc' },
+      select: { slug: true, title: true },
+    }),
+  ])
 
   if (!project) {
     notFound()
   }
 
+  const index = Math.max(
+    0,
+    published.findIndex((p) => p.slug === slug),
+  )
+  const next = published[(index + 1) % published.length]
+  const { label, name } = parseTitle(project.title)
+  const { techs, site } = splitTechnologies(project.technologies)
+
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen pt-16">
-        <article className="container-custom mx-auto px-4 py-24">
-          <Link
-            href="/projects"
-            className="text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {es.projects.backToProjects}
-          </Link>
-
-          {/* Header */}
-          <header className="mb-12">
-            {project.imageUrl && (
-              <div className="relative mb-8 aspect-video w-full overflow-hidden neo-border">
-                <Image
-                  src={project.imageUrl}
-                  alt={project.title}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            )}
-
-            <h1 className="neo-section-title mb-4 text-4xl">{project.title}</h1>
-            <p className="text-muted-foreground mb-6 text-lg font-bold uppercase tracking-wide">
-              {project.description}
-            </p>
-
-            {/* Technologies */}
-            {project.technologies.length > 0 && (
-              <div className="flex flex-wrap gap-3">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech.id}
-                    className="neo-border flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold uppercase tracking-wide"
-                  >
-                    <span>{tech.icon}</span>
-                    <span>{tech.name}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-          </header>
-
-          {/* Detailed content */}
-          {project.content && (
-            <div className="prose prose-invert prose-lg max-w-none">
-              <MarkdownRenderer content={project.content} />
-            </div>
-          )}
-
-          <div className="mt-16 text-center">
-            <Link
-              href="/"
-              className="neo-button neo-button-secondary neo-shadow-sm inline-flex items-center gap-2 px-8 py-3 text-base font-bold uppercase tracking-wide"
-            >
-              Volver al inicio
+    <Shell>
+      <article>
+        <header className={`fh ${project.imageUrl ? '' : 'no-pic'}`} style={worldStyle(index)}>
+          <div className="tm-wrap h">
+            <Link href="/projects" className="back">
+              <Tx k="projects.backToProjects" />
             </Link>
+            {label && <span className="w-label">{label}</span>}
+            <h1>{name}</h1>
+            <div className="fd">
+              <p>{project.description}</p>
+              <div>
+                <TechList techs={techs} />
+                <ProjectButtons site={site} />
+              </div>
+            </div>
           </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+        </header>
+        {project.imageUrl && (
+          <div className="fm">
+            <div>
+              <Cover
+                src={project.imageUrl}
+                alt={name}
+                name={name}
+                sizes="(max-width: 1180px) 95vw, 1140px"
+                priority
+              />
+            </div>
+          </div>
+        )}
+        <div className="ar">
+          {project.content && <MarkdownRenderer content={project.content} />}
+        </div>
+      </article>
+      {next && next.slug !== slug && (
+        <div className="next-sec">
+          <Link href={`/projects/${next.slug}`} className="tm-wrap next pj rv">
+            <span>
+              <Tx k="mundos.projects.next" />
+            </span>
+            <strong>{parseTitle(next.title).name}</strong>
+          </Link>
+        </div>
+      )}
+    </Shell>
   )
 }

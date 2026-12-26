@@ -1,4 +1,12 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+
+/** Fondo del panel y de /nfc. Las páginas públicas tienen su propio fondo. */
 export function AnimatedBackground() {
+  const pathname = usePathname()
+  if (!pathname.startsWith('/admin') && !pathname.startsWith('/nfc')) return null
+
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div className="ms-bg-grid absolute inset-0" />

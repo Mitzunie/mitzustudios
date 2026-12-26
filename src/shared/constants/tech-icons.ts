@@ -101,7 +101,7 @@ const TECH_ICONS: Record<string, string> = {
   nextintl: '🌍',
   axios: '🌐',
   'styled components': '💅',
-  'tailwindcss': '🎨',
+  tailwindcss: '🎨',
   turbopack: '🐻',
   sentry: '👁️',
   datadog: '🐶',
@@ -113,6 +113,11 @@ const TECH_ICONS: Record<string, string> = {
   fly: '🪰',
   render: '🖥️',
   netlify: '🌐',
+}
+
+/** Solo coincidencias exactas; getTechIcon también acepta parecidos. */
+export function isKnownTech(name: string): boolean {
+  return Object.hasOwn(TECH_ICONS, name.toLowerCase().trim().replace(/\s+/g, ' '))
 }
 
 export function getTechIcon(name: string): string {

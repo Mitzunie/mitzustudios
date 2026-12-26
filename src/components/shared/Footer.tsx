@@ -1,102 +1,95 @@
 'use client'
 
-import { MessageCircle, Instagram, Mail, ExternalLink } from 'lucide-react'
+import Link from 'next/link'
 import { useTranslations } from '@/hooks/useTranslations'
-
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP || '56921935205'
-const INSTAGRAM_HANDLE = process.env.NEXT_PUBLIC_INSTAGRAM || 'mitzustudios.online'
+import { LINKS, SITE, formatPhone } from '@/shared/site'
+import { Logo } from './Logo'
 
 export function Footer() {
   const t = useTranslations()
+  const f = t.mundos.footer
+
+  const columns = [
+    {
+      title: t.nav.services,
+      links: t.services.items.map((s) => ({ name: s.title, href: '/services' })),
+    },
+    {
+      title: f.products,
+      links: [
+        { name: 'VuelPunto', href: SITE.vuelpunto },
+        { name: 'MZ Launcher', href: '/projects' },
+        { name: 'MS Experience', href: SITE.experience },
+      ],
+    },
+    {
+      title: f.studio,
+      links: [
+        { name: t.nav.about, href: '/about' },
+        { name: t.nav.projects, href: '/projects' },
+        { name: t.nav.blog, href: '/blog' },
+        { name: t.nav.contact, href: '/contact' },
+      ],
+    },
+    {
+      title: t.footer.partners,
+      links: [
+        { name: 'Zeew Space', href: '/zeew-space' },
+        { name: 'KamerrEzz', href: '/kamerrezz' },
+        { name: 'Mextyra', href: '/mextyra' },
+      ],
+    },
+  ]
+
+  const contact = [
+    { name: f.email, value: SITE.email, href: LINKS.email },
+    { name: 'WhatsApp', value: formatPhone(SITE.whatsapp), href: LINKS.whatsapp },
+    { name: 'Instagram', value: `@${SITE.instagram}`, href: LINKS.instagram },
+  ]
 
   return (
-    <footer className="neo-border bg-background" role="contentinfo">
-      <div className="container-custom mx-auto px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-4">
-          <div>
-            <h3 className="text-primary mb-3 text-lg font-black tracking-wide uppercase">
-              MitzuStudios
-            </h3>
-            <p className="text-muted-foreground text-sm font-bold tracking-wide uppercase">
-              {t.footer.description}
-            </p>
+    <footer className="ft">
+      <div className="ft-in">
+        <div className="ft-top">
+          <div className="ft-brand">
+            <Logo width={64} />
+            <p>{f.tagline}</p>
+            <Link href="/contact" className="tm-btn tm-violet">
+              {t.mundos.quoteLong}
+            </Link>
           </div>
-          <div>
-            <h3 className="mb-3 text-base font-black tracking-wide uppercase">{t.nav.services}</h3>
-            <ul className="text-muted-foreground space-y-2 text-sm font-bold tracking-wide uppercase">
-              {t.services.items.map((item) => (
-                <li key={item.title}>{item.title}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="mb-3 text-base font-black tracking-wide uppercase">{t.nav.contact}</h3>
-            <div className="flex flex-col gap-2">
-              <a
-                href="mailto:team@mitzustudios.online"
-                className="neo-button neo-button-secondary neo-shadow-sm inline-flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-wide uppercase transition-all hover:-translate-y-0.5"
-              >
-                <Mail className="h-4 w-4 shrink-0" />
-                team@mitzustudios.online
-              </a>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-button neo-button-secondary neo-shadow-sm inline-flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-wide uppercase transition-all hover:-translate-y-0.5"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" />
-                WhatsApp
-              </a>
-              <a
-                href={`https://instagram.com/${INSTAGRAM_HANDLE.replace(/^@/, '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-button neo-button-secondary neo-shadow-sm inline-flex items-center gap-2 px-4 py-2 text-xs font-bold tracking-wide uppercase transition-all hover:-translate-y-0.5"
-              >
-                <Instagram className="h-4 w-4 shrink-0" />
-                Instagram
-              </a>
-            </div>
-          </div>
-          <div>
-            <h3 className="mb-3 text-base font-black tracking-wide uppercase">
-              {t.footer.partners}
-            </h3>
-            <ul className="text-muted-foreground space-y-2 text-sm font-bold tracking-wide uppercase">
-              <li>
-                <a
-                  href="/zeew-space"
-                  className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <ExternalLink className="h-3 w-3" />
-                  Zeew Space
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/kamerrezz"
-                  className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <ExternalLink className="h-3 w-3" />
-                  KamerrEzz
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/mextyra"
-                  className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <ExternalLink className="h-3 w-3" />
-                  Mextyra
-                </a>
-              </li>
-            </ul>
+          <div className="ft-cols">
+            {columns.map((column) => (
+              <nav key={column.title} aria-label={column.title}>
+                <h2>{column.title}</h2>
+                {column.links.map((link) => (
+                  <Link key={link.name} href={link.href}>
+                    {link.name}
+                  </Link>
+                ))}
+              </nav>
+            ))}
           </div>
         </div>
-        <div className="neo-border text-muted-foreground mt-8 border-t border-r-0 border-b-0 border-l-0 py-8 text-center text-sm font-bold tracking-wide uppercase">
-          <p>{t.footer.copyright}</p>
+        <div className="ft-contact">
+          {contact.map((item) => (
+            <a key={item.name} href={item.href}>
+              <span>{item.name}</span>
+              <strong>{item.value}</strong>
+            </a>
+          ))}
         </div>
+        <div className="ft-legal">
+          <span suppressHydrationWarning>
+            © {new Date().getFullYear()} MitzuStudios. {f.made}
+          </span>
+          <nav aria-label={f.legal}>
+            <Link href="/privacidad">{f.policy}</Link>
+            <Link href="/privacidad#pedir">{f.myData}</Link>
+            <Link href="/cookies">{f.cookies}</Link>
+          </nav>
+        </div>
+        <p className="ft-note">{f.note}</p>
       </div>
     </footer>
   )

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { useTranslations } from '@/hooks/useTranslations'
 import { cn } from '@/lib/utils'
+import { SITE } from '@/shared/site'
 import type { ProjectDTO } from '@/shared'
 
 const serviceIcons = [Globe, ShoppingCart, Code, Server, RefreshCw]
@@ -79,7 +80,7 @@ function AnimatedSection({
 export function NfcClient({ projects }: NfcClientProps) {
   const t = useTranslations()
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP || '56921935205'
-  const instagram = process.env.NEXT_PUBLIC_INSTAGRAM || 'mitzustudios.online'
+  const instagram = SITE.instagram
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL
   const logo = process.env.NEXT_PUBLIC_SITE_LOGO_URL
 

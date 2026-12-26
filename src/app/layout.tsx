@@ -1,13 +1,23 @@
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
-import Script from 'next/script'
-import { GoogleAnalytics } from '@/components/shared/GoogleAnalytics'
+import { Archivo, Pixelify_Sans } from 'next/font/google'
+import { ConsentScripts } from '@/components/shared/ConsentScripts'
 import { SessionProvider } from '@/components/shared/SessionProvider'
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/landing/JsonLd'
 import { AnimatedBackground } from '@/components/shared/AnimatedBackground'
+import { SITE } from '@/shared/site'
+import { THEME_SCRIPT } from '@/shared/theme-script'
 import './globals.css'
+import './mundos.css'
 
-const GTM_ID = 'GTM-TWTZBHR3'
+// next/font las sirve desde este mismo sitio: el navegador no le pide nada a Google
+const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', display: 'swap' })
+const pixelify = Pixelify_Sans({
+  subsets: ['latin'],
+  weight: '700',
+  variable: '--font-pixel',
+  display: 'swap',
+  preload: false,
+})
 
 export const metadata: Metadata = {
   title: {
@@ -25,7 +35,7 @@ export const metadata: Metadata = {
     'programador freelance',
   ],
   authors: [{ name: 'MitzuStudios' }],
-  metadataBase: new URL('https://mitzustudios.online'),
+  metadataBase: new URL(SITE.url),
   openGraph: {
     title: 'MitzuStudios | Desarrollo Web Profesional',
     description: 'Desarrollo web a medida. Transformamos tus ideas en software profesional.',
@@ -36,31 +46,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="dark" suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`dark ${archivo.variable} ${pixelify.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <Script id="gtm" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="bg-background text-foreground min-h-screen antialiased">
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
         <AnimatedBackground />
         <div className="relative z-10">
           <SessionProvider>{children}</SessionProvider>
         </div>
-        {process.env.NODE_ENV === 'production' && <GoogleAnalytics />}
-        {process.env.NODE_ENV === 'production' && <SpeedInsights />}
+        <ConsentScripts />
         <OrganizationJsonLd />
         <WebSiteJsonLd />
       </body>

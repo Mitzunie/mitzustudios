@@ -4,9 +4,9 @@
 MitzuStudios es una agencia de desarrollo web fundada por un desarrollador full-stack chileno especializado en Next.js, React y Node.js. Creamos landing pages, tiendas e-commerce, aplicaciones web, APIs y rediseños.
 
 ## Key Pages
-- Homepage: https://mitzustudios.online/
-- Projects: https://mitzustudios.online/projects
-- Contact: https://mitzustudios.online/#contact
+- Homepage: https://www.mitzustudios.com/
+- Projects: https://www.mitzustudios.com/projects
+- Contact: https://www.mitzustudios.com/#contact
 
 ## Services
 - **Landing Pages**: Páginas profesionales one-page para presentar negocios o lanzar productos.
@@ -19,9 +19,9 @@ MitzuStudios es una agencia de desarrollo web fundada por un desarrollador full-
 Next.js, React, TypeScript, Node.js, PostgreSQL, Prisma, Tailwind CSS, Cloudinary, Resend
 
 ## Contact
-Email: team@mitzustudios.online
-Website: https://mitzustudios.online
+Email: team@mitzustudios.com
+Website: https://www.mitzustudios.com
 
 ## Pricing
 Tarifas personalizadas según alcance del proyecto. Cotización gratuita en max 48h.
-https://mitzustudios.online/#contact
+https://www.mitzustudios.com/#contact
