@@ -1,25 +1,25 @@
 'use client'
 
-import { useEffect } from 'react'
+import { Languages } from 'lucide-react'
 import { useLanguageStore } from '@/stores/language'
+import { useTranslations } from '@/hooks/useTranslations'
+import { cn } from '@/lib/utils'
 
 export function LanguageToggle() {
   const { language, toggle } = useLanguageStore()
-  const other = language === 'es' ? 'en' : 'es'
-
-  useEffect(() => {
-    document.documentElement.lang = language
-  }, [language])
+  const t = useTranslations()
 
   return (
     <button
-      type="button"
       onClick={toggle}
-      className="nv-icon"
-      lang={other}
-      aria-label={other === 'en' ? 'Switch to English' : 'Cambiar a español'}
+      className={cn(
+        'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+        'hover:bg-secondary focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-2',
+      )}
+      aria-label={language === 'es' ? t.language.en : t.language.es}
     >
-      {other.toUpperCase()}
+      <Languages className="h-4 w-4" />
+      <span className="hidden sm:inline">{language.toUpperCase()}</span>
     </button>
   )
 }

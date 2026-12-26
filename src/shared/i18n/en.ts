@@ -400,6 +400,12 @@ export const en = {
     partners: 'Partners',
   },
   mundos: {
+    nav: {
+      allServices: 'All services',
+      more: 'More about',
+      vuelpunto: 'Loyalty for shops',
+      experience: 'A park to explore',
+    },
     skip: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',

@@ -166,119 +166,10 @@
   color: var(--mut);
 }
 
-/* Menú */
-.nv {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--bg);
-}
-.nv-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 12px clamp(20px, 3vw, 40px);
-}
-.nv-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-.nv-logo img {
-  width: 32px;
-  height: 35px;
-}
-.nv-desk {
-  display: none;
-  align-items: center;
-  gap: 24px;
-}
-.nv-link {
-  padding: 12px 0;
-  font-size: 16px;
-  font-weight: 600;
-}
-.nv-link[aria-current='page'] {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 7px;
-}
-.nv-desk .tm-btn {
-  min-height: 48px;
-  padding: 10px 20px;
-  font-size: 16px;
-}
-.nv-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  min-width: 48px;
-  height: 48px;
-  border: 2px solid currentColor;
-  border-radius: 14px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.nv-mob {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.nv-panel {
-  position: absolute;
-  inset: 100% 0 auto;
-  max-height: calc(100dvh - 72px);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  padding: 4px 20px 24px;
-  background: var(--bg);
-  box-shadow: 0 24px 40px rgba(10, 10, 15, 0.35);
-}
-.nv-panel > a:not(.tm-btn) {
-  padding: 16px 0;
-  font-size: 30px;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-.nv-panel > .tm-btn {
-  margin-top: 20px;
-}
-.ic-moon,
-[data-theme='light'] .tm .ic-sun {
-  display: none;
-}
-[data-theme='light'] .tm .ic-moon {
-  display: block;
-}
-@media (max-width: 360px) {
-  .nv-logo {
-    gap: 8px;
-    font-size: 17px;
-  }
-}
-@media (min-width: 1000px) {
-  .nv-desk {
-    display: flex;
-  }
-  .nv-mob,
-  .nv-panel {
-    display: none;
-  }
-}
-
 /* Puertas de la portada */
 .door,
 .sd {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 84px;
 }
 .doors {
   display: flex;
@@ -1716,7 +1607,7 @@
     transition: background-color 0.4s;
   }
   .tm section[id] {
-    scroll-margin-top: 72px;
+    scroll-margin-top: 0;
   }
   .tm :is(a, button) {
     transition:
@@ -1736,7 +1627,6 @@
     .tm-btn:hover {
       translate: 0 -3px;
     }
-    .nv-link:hover,
     .ft-cols a:hover {
       translate: 0 -2px;
       opacity: 0.75;
@@ -1776,24 +1666,6 @@
   }
   .ck {
     animation: tm-up 0.7s 0.5s var(--out) backwards;
-  }
-  .nv-panel {
-    animation: tm-drop 0.45s var(--out) backwards;
-  }
-  .nv-panel > * {
-    animation: tm-up 0.5s var(--out) backwards;
-  }
-  .nv-panel > :nth-child(2) {
-    animation-delay: 0.05s;
-  }
-  .nv-panel > :nth-child(3) {
-    animation-delay: 0.1s;
-  }
-  .nv-panel > :nth-child(n + 4) {
-    animation-delay: 0.15s;
-  }
-  .nv-icon svg {
-    animation: tm-turn 0.4s var(--out);
   }
   .door,
   .sd {
@@ -1836,22 +1708,6 @@
 @keyframes tm-fade {
   from {
     opacity: 0;
-  }
-}
-@keyframes tm-drop {
-  from {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 -60px 0);
-  }
-}
-@keyframes tm-turn {
-  from {
-    opacity: 0;
-    rotate: -90deg;
-    scale: 0.6;
   }
 }
 @keyframes tm-flow {

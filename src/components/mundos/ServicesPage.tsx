@@ -1,6 +1,7 @@
 'use client'
 
-import type { CSSProperties } from 'react'
+import { Suspense, useEffect, type CSSProperties } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { Plus } from 'lucide-react'
 import { useTranslations } from '@/hooks/useTranslations'
 import { PROJECT_TYPES } from '@/shared'
@@ -17,6 +18,20 @@ const COLORS = [
   { background: '#9cf0c6', color: '#17131f' },
 ]
 
+/** /services?tipo=webapp abre esa puerta. Aparte, para que la página siga siendo estática. */
+function DoorFromUrl({ onPick }: { onPick: (index: number) => void }) {
+  const type = useSearchParams().get('tipo')
+
+  useEffect(() => {
+    const index = PROJECT_TYPES.findIndex((t) => t === type)
+    if (index >= 0 && index < COLORS.length) onPick(index)
+    // Solo cuando cambia la dirección, no cuando la persona abre otra puerta
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [type])
+
+  return null
+}
+
 export function ServicesPage() {
   const t = useTranslations()
   const s = t.mundos.services
@@ -25,6 +40,9 @@ export function ServicesPage() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <DoorFromUrl onPick={go} />
+      </Suspense>
       <section className="tm-head">
         <div className="tm-wrap h">
           <h1 className="tm-h1">{s.title}</h1>

@@ -403,6 +403,12 @@ export const es = {
     partners: 'Socios',
   },
   mundos: {
+    nav: {
+      allServices: 'Todos los servicios',
+      more: 'Más de',
+      vuelpunto: 'Fidelización para comercios',
+      experience: 'Un parque para explorar',
+    },
     skip: 'Saltar al contenido',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',

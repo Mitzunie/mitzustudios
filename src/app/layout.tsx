@@ -8,6 +8,7 @@ import { SITE } from '@/shared/site'
 import { THEME_SCRIPT } from '@/shared/theme-script'
 import './globals.css'
 import './mundos.css'
+import './navbar.css'
 
 // next/font las sirve desde este mismo sitio: el navegador no le pide nada a Google
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', display: 'swap' })
