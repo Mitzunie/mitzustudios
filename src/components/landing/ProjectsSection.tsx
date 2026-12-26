@@ -1,20 +1,28 @@
 import Link from 'next/link'
-import { prisma } from '@/lib/db'
+import { prisma, withDatabaseFallback } from '@/lib/db'
 import { ProjectCard } from '@/components/projects/ProjectCard'
 import { ProjectsSectionHeader } from '@/components/projects/ProjectsSectionHeader'
 import { SectionAnimation } from '@/components/shared/SectionAnimation'
 
 export async function ProjectsSection() {
-  const projects = await prisma.project.findMany({
-    where: { status: 'PUBLISHED' },
-    orderBy: { createdAt: 'desc' },
-    take: 3,
-    include: { technologies: true },
-  })
-
-  const totalProjects = await prisma.project.count({
-    where: { status: 'PUBLISHED' },
-  })
+  const [projects, totalProjects] = await Promise.all([
+    withDatabaseFallback(
+      () =>
+        prisma.project.findMany({
+          where: { status: 'PUBLISHED' },
+          orderBy: { createdAt: 'desc' },
+          take: 3,
+          include: { technologies: true },
+        }),
+      [],
+      'cargar proyectos publicados',
+    ),
+    withDatabaseFallback(
+      () => prisma.project.count({ where: { status: 'PUBLISHED' } }),
+      0,
+      'contar proyectos publicados',
+    ),
+  ])
 
   return (
     <section id="projects" className="neo-border py-24">

@@ -1,22 +1,30 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { prisma } from '@/lib/db'
+import { prisma, withDatabaseFallback } from '@/lib/db'
 import { SectionAnimation } from '@/components/shared/SectionAnimation'
 import { es } from '@/shared'
 
 export async function BlogSection() {
-  const posts = await prisma.post.findMany({
-    where: { published: true },
-    orderBy: { createdAt: 'desc' },
-    take: 3,
-    include: {
-      author: { select: { id: true, name: true, image: true } },
-    },
-  })
-
-  const totalPosts = await prisma.post.count({
-    where: { published: true },
-  })
+  const [posts, totalPosts] = await Promise.all([
+    withDatabaseFallback(
+      () =>
+        prisma.post.findMany({
+          where: { published: true },
+          orderBy: { createdAt: 'desc' },
+          take: 3,
+          include: {
+            author: { select: { id: true, name: true, image: true } },
+          },
+        }),
+      [],
+      'cargar publicaciones',
+    ),
+    withDatabaseFallback(
+      () => prisma.post.count({ where: { published: true } }),
+      0,
+      'contar publicaciones',
+    ),
+  ])
 
   if (posts.length === 0) return null
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { prisma } from '@/lib/db'
+import { prisma, withDatabaseFallback } from '@/lib/db'
 import { NfcClient } from '@/components/nfc/NfcClient'
 
 export const dynamic = 'force-dynamic'
@@ -15,12 +15,17 @@ export const metadata: Metadata = {
 }
 
 export default async function NfcPage() {
-  const projects = await prisma.project.findMany({
-    where: { status: 'PUBLISHED' },
-    orderBy: { createdAt: 'desc' },
-    take: 3,
-    include: { technologies: true },
-  })
+  const projects = await withDatabaseFallback(
+    () =>
+      prisma.project.findMany({
+        where: { status: 'PUBLISHED' },
+        orderBy: { createdAt: 'desc' },
+        take: 3,
+        include: { technologies: true },
+      }),
+    [],
+    'cargar proyectos para NFC',
+  )
 
   const serialized = projects.map((p) => ({
     ...p,

@@ -1,18 +1,28 @@
 import type { MetadataRoute } from 'next'
-import { prisma } from '@/lib/db'
+import { prisma, withDatabaseFallback } from '@/lib/db'
 
 const BASE_URL = 'https://mitzustudios.online'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, posts] = await Promise.all([
-    prisma.project.findMany({
-      where: { status: 'PUBLISHED' },
-      select: { slug: true, updatedAt: true },
-    }),
-    prisma.post.findMany({
-      where: { published: true },
-      select: { slug: true, updatedAt: true },
-    }),
+    withDatabaseFallback(
+      () =>
+        prisma.project.findMany({
+          where: { status: 'PUBLISHED' },
+          select: { slug: true, updatedAt: true },
+        }),
+      [],
+      'cargar proyectos para sitemap',
+    ),
+    withDatabaseFallback(
+      () =>
+        prisma.post.findMany({
+          where: { published: true },
+          select: { slug: true, updatedAt: true },
+        }),
+      [],
+      'cargar publicaciones para sitemap',
+    ),
   ])
 
   const staticPages = [

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { prisma } from '@/lib/db'
+import { prisma, withDatabaseFallback } from '@/lib/db'
 import { Navbar } from '@/components/shared/Navbar'
 import { Footer } from '@/components/shared/Footer'
 import { SectionAnimation } from '@/components/shared/SectionAnimation'
@@ -28,13 +28,18 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     where.locale = activeLocale
   }
 
-  const posts = await prisma.post.findMany({
-    where,
-    orderBy: { createdAt: 'desc' },
-    include: {
-      author: { select: { id: true, name: true, image: true } },
-    },
-  })
+  const posts = await withDatabaseFallback(
+    () =>
+      prisma.post.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        include: {
+          author: { select: { id: true, name: true, image: true } },
+        },
+      }),
+    [],
+    'cargar publicaciones',
+  )
 
   return (
     <>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { prisma } from '@/lib/db'
+import { prisma, withDatabaseFallback } from '@/lib/db'
 import { Navbar } from '@/components/shared/Navbar'
 import { Footer } from '@/components/shared/Footer'
 import { ProjectCard } from '@/components/projects/ProjectCard'
@@ -24,16 +24,23 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   const currentPage = Math.max(1, Number(params.page) || 1)
 
   const [projects, totalProjects] = await Promise.all([
-    prisma.project.findMany({
-      where: { status: 'PUBLISHED' },
-      orderBy: { createdAt: 'desc' },
-      skip: (currentPage - 1) * PROJECTS_PER_PAGE,
-      take: PROJECTS_PER_PAGE,
-      include: { technologies: true },
-    }),
-    prisma.project.count({
-      where: { status: 'PUBLISHED' },
-    }),
+    withDatabaseFallback(
+      () =>
+        prisma.project.findMany({
+          where: { status: 'PUBLISHED' },
+          orderBy: { createdAt: 'desc' },
+          skip: (currentPage - 1) * PROJECTS_PER_PAGE,
+          take: PROJECTS_PER_PAGE,
+          include: { technologies: true },
+        }),
+      [],
+      'cargar proyectos publicados',
+    ),
+    withDatabaseFallback(
+      () => prisma.project.count({ where: { status: 'PUBLISHED' } }),
+      0,
+      'contar proyectos publicados',
+    ),
   ])
 
   const totalPages = Math.ceil(totalProjects / PROJECTS_PER_PAGE)

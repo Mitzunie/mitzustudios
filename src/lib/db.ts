@@ -14,6 +14,24 @@ if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma
 }
 
+export async function withDatabaseFallback<T>(
+  operation: () => Promise<T>,
+  fallback: T,
+  context: string,
+): Promise<T> {
+  if (!process.env.DATABASE_URL) {
+    console.warn(`[db] ${context} omitida: DATABASE_URL no está configurada.`)
+    return fallback
+  }
+
+  try {
+    return await operation()
+  } catch (error) {
+    console.error(`[db] No se pudo completar ${context}.`, error)
+    return fallback
+  }
+}
+
 export type {
   Project,
   Technology,
