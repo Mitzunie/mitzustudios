@@ -21,6 +21,8 @@
   --violet: #7c3aed;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --px: clamp(20px, 4vw, 56px);
+  /* Tope de ancho: con la escala baja, la página queda centrada y no se estira */
+  --wide: 1680px;
   color-scheme: dark;
   position: relative;
   min-height: 100vh;
@@ -57,7 +59,8 @@
 }
 .tm main:focus,
 .tm .door:focus,
-.tm .sd:focus {
+.tm .sd:focus,
+.tm .ct-form:focus {
   outline: none;
 }
 .tm h1,
@@ -88,7 +91,7 @@
 }
 .tm-h1 {
   font-weight: 900;
-  font-size: clamp(46px, 6.6vw, 96px);
+  font-size: clamp(42px, 6vw, 84px);
   line-height: 0.95;
   letter-spacing: -0.045em;
 }
@@ -172,21 +175,39 @@
   scroll-margin-top: 84px;
 }
 .doors {
+  --shut: 236px;
+  --peek: 0px;
+  /* Ancho de la puerta abierta: fijo, para que el texto no se reacomode mientras se abre */
+  --open: calc(100cqw - 2 * var(--shut));
+  --door-h: clamp(430px, calc(100svh - 112px), 800px);
+  container-type: inline-size;
   display: flex;
-  flex-wrap: wrap;
-  min-height: 760px;
+  max-width: var(--wide);
+  margin: 0 auto;
+  overflow: hidden;
 }
 .door {
   position: relative;
   overflow: hidden;
-  flex: 1 1 170px;
-  min-width: 0;
-  min-height: 260px;
+  flex: none;
+  width: calc(var(--shut) + var(--peek));
+  min-height: var(--door-h);
   color: #fff;
 }
 .door[data-open='true'] {
-  flex: 999 1 560px;
-  min-height: 760px;
+  /* Cede el espacio cuando otra puerta se entreabre */
+  flex-shrink: 1;
+  width: var(--open);
+}
+.door-body {
+  position: relative;
+  width: var(--open);
+  min-height: 100%;
+}
+.door[data-open='false'] .door-body,
+.door[data-open='true'] .door-shut {
+  visibility: hidden;
+  opacity: 0;
 }
 .d-ms {
   background: var(--violet);
@@ -199,8 +220,8 @@
 }
 .door-in {
   position: relative;
-  min-height: 760px;
-  padding: clamp(28px, 4vw, 64px);
+  min-height: var(--door-h);
+  padding: clamp(28px, 4cqw, 64px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -213,8 +234,9 @@
 }
 .door-t {
   font-weight: 900;
-  font-size: clamp(50px, 7.4vw, 108px);
-  line-height: 0.94;
+  max-width: 11em;
+  font-size: clamp(44px, min(6.6cqw, 13svh), 96px);
+  line-height: 0.96;
   letter-spacing: -0.045em;
 }
 .door-in > .door-soon {
@@ -239,20 +261,50 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 32px 12px;
-  font-size: 17px;
+  padding: 36px 16px 32px;
+  font-size: 16px;
   font-weight: 800;
   cursor: pointer;
 }
 .door-shut img {
   position: relative;
 }
-.door-enter {
+.door-call {
   position: relative;
-  padding: 10px 14px;
-  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.door-tag {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+.door-enter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: 14px;
   background: var(--mint);
   color: var(--ink);
+  white-space: nowrap;
+}
+/* El texto necesita fondo oscuro sobre el paisaje */
+.d-mz .door-shut::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, #120e1a 75%);
+}
+.mz-logo {
+  width: min(400px, 68cqw, 46svh);
 }
 .vp-name {
   position: relative;
@@ -295,7 +347,7 @@
   position: absolute;
   right: 0;
   top: 20px;
-  width: min(620px, 78%);
+  width: min(620px, 78%, 74svh);
 }
 .ms-ghost {
   position: absolute;
@@ -323,6 +375,65 @@
   position: absolute;
   inset: 45% 0 0;
   background: linear-gradient(rgba(18, 14, 26, 0), #120e1a 60%);
+}
+
+/* Angosto: las puertas van una sobre otra, y las cerradas son franjas */
+@media (max-width: 1000px) {
+  .doors {
+    --open: 100%;
+    --door-h: clamp(420px, calc(100svh - 72px - 2 * 104px), 720px);
+    flex-direction: column;
+  }
+  .door,
+  .door[data-open='true'] {
+    flex: none;
+    width: 100%;
+  }
+  .door[data-open='false'] {
+    min-height: 0;
+    height: 104px;
+  }
+  .door[data-open='false'] .door-body {
+    display: none;
+  }
+  .door-shut {
+    flex-direction: row;
+    gap: 12px;
+    padding: 0 20px;
+  }
+  .door-shut > img {
+    max-width: 96px;
+  }
+  .door-call {
+    width: auto;
+  }
+  .door-tag,
+  .door-enter span {
+    display: none;
+  }
+  .door-in > .door-soon {
+    font-size: 19px;
+  }
+  .vp-name {
+    flex-direction: row;
+    gap: 10px;
+    font-size: 20px;
+  }
+  .vp-name img {
+    width: 52px;
+  }
+  .vp-wedge {
+    left: 45%;
+    width: 80%;
+    height: 120%;
+  }
+  .d-mz .door-shut::before {
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #120e1a);
+  }
+  .door[data-open='false'] .ms-ghost {
+    display: none;
+  }
 }
 
 /* Portada: servicios, launcher y otros proyectos */
@@ -383,8 +494,14 @@
 .peek h2 {
   flex: 1 1 min(380px, 100%);
 }
-.peek p {
+.peek-side {
   flex: 1 1 min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.peek p {
   font-size: 18px;
   color: var(--mut);
 }
@@ -447,12 +564,13 @@
 .ct {
   background: var(--violet);
   color: #fff;
-  padding: 110px var(--px);
+  padding: clamp(64px, 8vw, 110px) var(--px);
 }
 .ct > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(36px, 5vw, 80px);
+  align-items: start;
 }
 .ct-side {
   display: flex;
@@ -461,33 +579,192 @@
 }
 .ct-side :is(h1, h2) {
   font-weight: 900;
-  font-size: clamp(48px, 6.4vw, 92px);
+  font-size: clamp(44px, 5.4vw, 76px);
   line-height: 0.95;
   letter-spacing: -0.045em;
 }
-.ct-side p {
-  max-width: 420px;
+.ct-side > p {
+  max-width: 440px;
   font-size: 20px;
 }
-.ct-side a {
-  font-weight: 700;
-  text-decoration: underline;
+.ct-side h3 {
+  font-size: 20px;
+  font-weight: 800;
+}
+.ct-next {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.ct-next li {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding-bottom: 26px;
+}
+/* Línea que une los pasos */
+.ct-next li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 44px;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.ct-next li > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  color: #6d28d9;
+  font-size: 20px;
+  font-weight: 900;
+}
+.ct-next li:nth-child(2) > span {
+  background: var(--mint);
+  color: var(--ink);
+}
+.ct-next li:nth-child(3) > span {
+  background: #fde047;
+  color: var(--ink);
+}
+.ct-next strong {
+  display: block;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.ct-direct {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 12px;
+}
+.ct-direct a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: #5b21b6;
+}
+.ct-direct svg {
+  flex: none;
+}
+.ct-direct span {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.ct-direct strong {
+  display: block;
+  font-size: 16px;
+  overflow-wrap: anywhere;
 }
 .ct-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: clamp(22px, 3vw, 40px);
+  gap: 24px;
+  padding: clamp(22px, 3vw, 44px);
   border-radius: 28px;
   background: var(--form);
   color: var(--fg);
 }
+.ct-form > header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ct-form > header p {
+  color: var(--mut);
+}
+.ct-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 24px 18px;
+}
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.kinds label {
+  --ico: var(--card);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px transparent;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.kinds svg {
+  width: 34px;
+  height: 34px;
+  color: var(--link);
+}
+.kinds input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.kinds label:has(:checked) {
+  --ico: var(--violet);
+  background: var(--violet);
+  color: #fff;
+}
+.kinds label:has(:checked) svg {
+  color: #fff;
+}
+.kinds label:has(:focus-visible) {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+.fld-count {
+  align-self: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+.ct-ok {
+  width: 84px;
+  height: 84px;
+}
+@media (max-width: 960px) {
+  .ct > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  /* El formulario va justo después del título; los pasos y el contacto directo, al final */
+  .ct-side {
+    display: contents;
+  }
+  .ct-form {
+    margin-top: 12px;
+  }
+  .ct-side > :is(.ct-next, h3, .ct-direct) {
+    order: 1;
+  }
+}
+@media (max-width: 520px) {
+  .kinds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .fld {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-.fld label {
+.fld > :is(label, legend) {
   font-size: 16px;
   font-weight: 600;
 }
@@ -507,7 +784,12 @@
   font-size: 17px;
   font-weight: 500;
 }
+.fld :is(input, textarea)::placeholder {
+  color: var(--mut);
+  opacity: 1;
+}
 .fld textarea {
+  min-height: 150px;
   resize: vertical;
 }
 .fld [aria-invalid='true'] {
@@ -539,6 +821,8 @@
 
 /* Pie de página */
 .ft {
+  max-width: var(--wide);
+  margin: 0 auto;
   padding: 24px clamp(12px, 2vw, 24px);
 }
 .ft-in {
@@ -688,6 +972,10 @@
 
 /* Servicios: cinco puertas */
 .sv {
+  --in: calc(100cqw - 4 * 112px);
+  container-type: inline-size;
+  max-width: var(--wide);
+  margin: 0 auto;
   display: flex;
   height: 640px;
 }
@@ -701,6 +989,7 @@
   flex: 1 1 0px;
 }
 .sd-in {
+  width: var(--in);
   height: 100%;
   padding: clamp(24px, 4vw, 64px);
   display: grid;
@@ -801,6 +1090,7 @@
 }
 @media (max-width: 1080px) {
   .sv {
+    --in: 100%;
     height: auto;
     flex-direction: column;
   }
@@ -847,6 +1137,8 @@
 
 /* Proyectos: cada uno es un mundo */
 .wl {
+  max-width: var(--wide);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -972,6 +1264,14 @@
     order: -1;
   }
 }
+@media (min-width: 1720px) {
+  .doors,
+  .sv,
+  .ab-pic {
+    border-radius: 32px;
+    overflow: hidden;
+  }
+}
 @media (min-width: 1000px) and (min-height: 760px) {
   .wp {
     position: sticky;
@@ -1002,7 +1302,7 @@
 }
 .fh h1 {
   font-weight: 900;
-  font-size: clamp(50px, 8vw, 120px);
+  font-size: clamp(46px, 7vw, 96px);
   line-height: 0.92;
   letter-spacing: -0.05em;
   overflow-wrap: anywhere;
@@ -1092,7 +1392,7 @@
 }
 .ph-in h1 {
   font-weight: 900;
-  font-size: clamp(42px, 6vw, 86px);
+  font-size: clamp(40px, 5.4vw, 76px);
   line-height: 0.96;
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
@@ -1164,6 +1464,8 @@
 
 /* Sobre mí y socios */
 .ab {
+  max-width: var(--wide);
+  margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   min-height: 680px;
@@ -1266,7 +1568,7 @@
 }
 .pt h1 {
   font-weight: 900;
-  font-size: clamp(54px, 9vw, 140px);
+  font-size: clamp(48px, 7vw, 96px);
   line-height: 0.92;
   letter-spacing: -0.05em;
 }
@@ -1575,7 +1877,7 @@
 }
 .er {
   min-height: calc(100vh - 72px);
-  padding: 60px var(--px);
+  padding: 60px max(var(--px), (100% - 1320px) / 2);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1585,7 +1887,7 @@
   color: #fff;
 }
 .er b {
-  font-size: clamp(130px, 28vw, 380px);
+  font-size: clamp(130px, 24vw, 280px);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.06em;
@@ -1647,9 +1949,24 @@
     .sd-plus {
       transition: scale 0.3s var(--out);
     }
-    .door-shut:hover .door-enter,
     .sd-shut:hover .sd-plus {
       scale: 1.1;
+    }
+    .door-shut:hover .door-enter {
+      scale: 1.05;
+    }
+    .door-shut:hover .door-enter svg {
+      animation: nv-arrow 0.45s var(--out);
+      overflow: hidden;
+    }
+    /* La puerta apuntada se entreabre */
+    @media (min-width: 1001px) {
+      .door[data-open='false']:hover {
+        --peek: 32px;
+      }
+    }
+    .kinds label:hover svg {
+      scale: 1.12;
     }
   }
   .h > * {
@@ -1667,12 +1984,32 @@
   .ck {
     animation: tm-up 0.7s 0.5s var(--out) backwards;
   }
-  .door,
   .sd {
     transition:
       flex-grow 0.7s var(--out),
-      flex-basis 0.7s var(--out),
-      min-height 0.7s var(--out);
+      flex-basis 0.7s var(--out);
+  }
+  .door {
+    transition: width 0.7s var(--out);
+  }
+  .door-body,
+  .door-shut {
+    transition:
+      opacity 0.35s,
+      visibility 0.35s !important;
+  }
+  .door[data-open='false'] .h > * {
+    animation: none;
+  }
+  .kinds label,
+  .kinds svg {
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      scale 0.3s var(--out);
+  }
+  .ct-ok {
+    animation: mm-pop 0.7s cubic-bezier(0.34, 1.4, 0.5, 1);
   }
   /* En una columna el alto cambia de inmediato, para poder llevar la vista a la puerta */
   @media (max-width: 1080px) {
@@ -1681,12 +2018,8 @@
       transition: none;
     }
   }
-  .door-shut,
   .sd-shut {
     animation: tm-fade 0.4s 0.2s backwards;
-  }
-  .vp-cafe {
-    animation: tm-fade 0.5s 0.12s backwards;
   }
   .fl {
     animation: tm-flow 1.2s linear infinite;

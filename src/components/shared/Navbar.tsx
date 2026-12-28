@@ -103,7 +103,7 @@ export function Navbar() {
     const behind = [...document.querySelectorAll<HTMLElement>('#contenido, .ft, .ck')]
     behind.forEach((el) => (el.inert = true))
     document.body.style.overflow = 'hidden'
-    const wide = window.matchMedia('(min-width: 1000px)')
+    const wide = window.matchMedia('(min-width: 1180px)')
     wide.addEventListener('change', closeAll)
     return () => {
       behind.forEach((el) => (el.inert = false))

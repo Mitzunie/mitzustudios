@@ -18,7 +18,7 @@ export function Footer() {
       title: f.products,
       links: [
         { name: 'VuelPunto', href: SITE.vuelpunto },
-        { name: 'MZ Launcher', href: '/projects' },
+        { name: 'MZ Launcher', href: SITE.launcher },
         { name: 'MS Experience', href: SITE.experience },
       ],
     },

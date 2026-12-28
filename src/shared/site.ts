@@ -5,6 +5,7 @@ export const SITE = {
   instagram: 'mitzustudios',
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP || '56921935205').replace(/[^0-9]/g, ''),
   vuelpunto: 'https://vuelpunto.xyz',
+  launcher: 'https://apps.microsoft.com/detail/9mx8l18jr9h1',
   experience: 'https://msexperience.online',
 } as const
 

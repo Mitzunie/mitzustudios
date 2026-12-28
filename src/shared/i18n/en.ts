@@ -419,11 +419,12 @@ export const en = {
       title: 'From your idea to your next website',
       intro:
         'I build landing pages, stores and custom platforms. I also make my own products: step in and see them.',
-      enter: 'Enter',
-      open: 'Open',
       vuelpunto: 'Stamps and points that bring your customers back. Made for shops in Chile.',
       vuelpuntoCta: 'Discover VuelPunto',
-      soon: 'Coming soon',
+      store: 'Free on Microsoft Store',
+      launcherCta: 'Download for Windows',
+      see: 'See',
+      taglines: ['The studio', 'Loyalty for shops', 'Minecraft launcher'],
       launcher: 'Your instances, your mods and your Minecraft skin in a single launcher.',
       launcherNote:
         'Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.',
@@ -435,8 +436,9 @@ export const en = {
         'Your systems connected to each other.',
         'Your current site, faster and right on phones.',
       ],
-      peekTitle: 'How MZ Launcher is coming along',
-      peekText: 'A library, one folder per instance and a button to play. Still in development.',
+      peekTitle: 'Meet MZ Launcher',
+      peekText:
+        'A library, one folder per instance and a button to play. You can download it for free on Windows.',
       peekAlt: 'MZ Launcher instance library',
       others: 'Other projects',
       experience: 'A park you explore by playing, with the studio’s projects and partners.',
@@ -472,7 +474,43 @@ export const en = {
     },
     contact: {
       title: 'What about yours?',
-      intro: 'Tell me what you need and I will send you a quote within 48 hours. Also on',
+      formTitle: 'Tell me your idea',
+      formText: 'You do not need to have it all figured out: the basics are enough to get started.',
+      kind: 'What do you want to build?',
+      kinds: {
+        landing: 'Landing page',
+        ecommerce: 'Online store',
+        webapp: 'Web app',
+        api: 'API or backend',
+        redesign: 'Redesign',
+        other: 'Something else',
+      },
+      examples: {
+        landing:
+          'E.g. I run a coffee shop and want a page with the menu, photos, location and a WhatsApp button.',
+        ecommerce:
+          'E.g. I sell clothes on Instagram and want a store with about 40 products, online payment and shipping.',
+        webapp:
+          'E.g. we book appointments in a spreadsheet and want a system for bookings, clients and payments.',
+        api: 'E.g. I need my store and my inventory system to share stock.',
+        redesign:
+          'E.g. my site is old and looks bad on phones. It is www.mycompany.com and I want to renew it.',
+        other: 'E.g. I have an idea and I am not sure where to start.',
+      },
+      nextTitle: 'What happens next',
+      next: [
+        { title: 'I read your message', text: 'If something is missing, I ask you.' },
+        {
+          title: 'I send you the quote',
+          text: 'Within 48 hours, with scope, timing and cost.',
+        },
+        { title: 'You decide', text: 'No strings attached. If we go ahead, you see the progress.' },
+      ],
+      direct: 'Rather write to me directly?',
+      emailLabel: 'Email',
+      successTitle: 'Done, I got your message!',
+      successText: 'I will reply within 48 hours, by email or WhatsApp.',
+      intro: 'Tell me what you need and I will send you a quote within 48 hours.',
       phone: 'Phone (optional)',
       phoneHint: 'Only if you would rather get my reply on WhatsApp.',
       need: 'What you need',

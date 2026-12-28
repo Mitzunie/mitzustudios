@@ -69,14 +69,14 @@ export function MegaPanels({ open, onNavigate }: MegaPanelsProps) {
             <small>{m.nav.vuelpunto}</small>
           </span>
         </a>
-        <Link href="/projects" className="world w-mz" onClick={onNavigate}>
+        <a href={SITE.launcher} className="world w-mz" onClick={onNavigate}>
           <img src="/mundos/noche.webp" alt="" className="world-sky" />
           <img src="/mundos/mz.webp" alt="" className="world-logo" />
           <span>
             <strong>MZ Launcher</strong>
-            <small>{m.home.soon}</small>
+            <small>{m.home.store}</small>
           </span>
-        </Link>
+        </a>
         <a href={SITE.experience} className="world w-ex" onClick={onNavigate}>
           <img src="/mundos/exp.webp" alt="" className="world-pic" />
           <span>

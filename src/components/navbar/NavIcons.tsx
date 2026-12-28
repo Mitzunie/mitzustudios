@@ -74,6 +74,20 @@ export function ServiceIcon({ index }: { index: number }) {
   return serviceIcons[index]
 }
 
+// Otra cosa: globo con puntos
+export function OtherIcon() {
+  return (
+    <Icon>
+      <path d="M9 4h14a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-6l-7 6v-6H9a6 6 0 0 1-6-6v-7a6 6 0 0 1 6-6z" />
+      <g fill="var(--ico)">
+        <circle cx="10" cy="13.5" r="2.2" />
+        <circle cx="16" cy="13.5" r="2.2" />
+        <circle cx="22" cy="13.5" r="2.2" />
+      </g>
+    </Icon>
+  )
+}
+
 // Un ícono por página, para el menú de celular
 const pageIcons = {
   // Capas de trabajo

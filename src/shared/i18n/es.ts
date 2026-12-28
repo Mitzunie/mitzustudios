@@ -422,11 +422,12 @@ export const es = {
       title: 'De tu idea a tu próxima web',
       intro:
         'Hago landing pages, tiendas y plataformas a medida. Y también construyo mis propios productos: entra a conocerlos.',
-      enter: 'Entrar',
-      open: 'Abrir',
       vuelpunto: 'Sellos y puntos para que tus clientes vuelvan. Hecho para comercios de Chile.',
       vuelpuntoCta: 'Conocer VuelPunto',
-      soon: 'Próximamente',
+      store: 'Gratis en Microsoft Store',
+      launcherCta: 'Descargar para Windows',
+      see: 'Ver',
+      taglines: ['El estudio', 'Fidelización para comercios', 'Launcher de Minecraft'],
       launcher: 'Tus instancias, tus mods y tu aspecto de Minecraft en un solo launcher.',
       launcherNote:
         'Producto no oficial de Minecraft. No está aprobado por Mojang ni Microsoft, ni asociado a ellos.',
@@ -438,9 +439,9 @@ export const es = {
         'Tus sistemas conectados entre sí.',
         'Tu sitio actual, más rápido y bien en el celular.',
       ],
-      peekTitle: 'Así va MZ Launcher',
+      peekTitle: 'Así es MZ Launcher',
       peekText:
-        'Biblioteca, instancias por carpeta y un botón para jugar. Todavía está en desarrollo.',
+        'Biblioteca, instancias por carpeta y un botón para jugar. Ya puedes descargarlo gratis para Windows.',
       peekAlt: 'Biblioteca de instancias de MZ Launcher',
       others: 'Otros proyectos',
       experience: 'Un parque que se recorre jugando, con los proyectos y socios del estudio.',
@@ -477,7 +478,43 @@ export const es = {
     },
     contact: {
       title: '¿Y el tuyo?',
-      intro: 'Cuéntame qué necesitas y te mando una cotización en menos de 48 horas. También por',
+      formTitle: 'Cuéntame tu idea',
+      formText: 'No necesitas tenerlo todo claro: con lo básico puedo empezar a orientarte.',
+      kind: '¿Qué quieres hacer?',
+      kinds: {
+        landing: 'Landing page',
+        ecommerce: 'Tienda online',
+        webapp: 'Aplicación web',
+        api: 'API o backend',
+        redesign: 'Rediseño',
+        other: 'Otra cosa',
+      },
+      examples: {
+        landing:
+          'Ej.: tengo una cafetería y quiero una página con el menú, fotos, la ubicación y un botón de WhatsApp.',
+        ecommerce:
+          'Ej.: vendo ropa por Instagram y quiero una tienda con unos 40 productos, pago en línea y despacho.',
+        webapp:
+          'Ej.: agendamos las horas en una planilla y quiero un sistema para reservas, clientes y pagos.',
+        api: 'Ej.: necesito que mi tienda y mi sistema de inventario compartan el stock.',
+        redesign:
+          'Ej.: mi sitio es antiguo y se ve mal en el celular. Es www.miempresa.cl y quiero renovarlo.',
+        other: 'Ej.: tengo una idea y no sé bien por dónde empezar.',
+      },
+      nextTitle: 'Qué pasa después',
+      next: [
+        { title: 'Leo tu mensaje', text: 'Si me falta algún dato, te lo pregunto.' },
+        {
+          title: 'Te mando la cotización',
+          text: 'En menos de 48 horas, con alcance, tiempos y costo.',
+        },
+        { title: 'Tú decides', text: 'Es sin compromiso. Si seguimos, vas viendo los avances.' },
+      ],
+      direct: '¿Prefieres escribirme directo?',
+      emailLabel: 'Correo',
+      successTitle: '¡Listo, me llegó tu mensaje!',
+      successText: 'Te respondo en menos de 48 horas, por correo o por WhatsApp.',
+      intro: 'Cuéntame qué necesitas y te mando una cotización en menos de 48 horas.',
       phone: 'Teléfono (opcional)',
       phoneHint: 'Solo si prefieres que te responda por WhatsApp.',
       need: 'Qué necesitas',

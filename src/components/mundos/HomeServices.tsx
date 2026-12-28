@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
 import { useTranslations } from '@/hooks/useTranslations'
+import { SITE } from '@/shared/site'
 
 export function HomeServices() {
   const t = useTranslations()
@@ -29,7 +30,12 @@ export function HomeServices() {
         <div className="tm-wrap peek">
           <div>
             <h2 className="tm-h2-s rv">{h.peekTitle}</h2>
-            <p>{h.peekText}</p>
+            <div className="peek-side">
+              <p>{h.peekText}</p>
+              <a href={SITE.launcher} className="tm-btn tm-violet">
+                {h.launcherCta}
+              </a>
+            </div>
           </div>
           <img className="rv" src="/mundos/ui.webp" alt={h.peekAlt} loading="lazy" />
         </div>

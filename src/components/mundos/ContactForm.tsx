@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import type { TurnstileInstance } from '@marsidev/react-turnstile'
 import { useTranslations } from '@/hooks/useTranslations'
 import { contactFormSchema, PROJECT_TYPES, type ContactFormValues } from '@/shared'
+import { OtherIcon, ServiceIcon } from '@/components/navbar/NavIcons'
 import { SecurityCheck } from './SecurityCheck'
 
 type SubmitState = 'idle' | 'loading' | 'success' | 'error'
@@ -21,6 +22,7 @@ export function ContactForm({
   const [submitState, setSubmitState] = useState<SubmitState>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [token, setToken] = useState<string | null>(null)
+  const done = useRef<HTMLDivElement>(null)
   const turnstile = useRef<TurnstileInstance>(null)
 
   const {
@@ -42,8 +44,18 @@ export function ContactForm({
     },
   })
 
+  const kind = watch('projectType')
+  const description = watch('description')
+
   // En Servicios, la puerta abierta elige el tipo de proyecto
   useEffect(() => setValue('projectType', projectType), [projectType, setValue])
+
+  // Al enviar, el formulario se achica: lleva la vista y el foco a la confirmación
+  useEffect(() => {
+    if (submitState !== 'success') return
+    done.current?.focus({ preventScroll: true })
+    done.current?.scrollIntoView({ block: 'center' })
+  }, [submitState])
 
   const messages: Record<keyof ContactFormValues, string> = {
     clientName: t.contact.errors.nameRequired,
@@ -114,8 +126,20 @@ export function ContactForm({
 
   if (submitState === 'success') {
     return (
-      <div className="ct-form" role="status">
-        <h3 className="tm-h2-s">{t.contact.form.success}</h3>
+      <div ref={done} className="ct-form" role="status" tabIndex={-1}>
+        <svg className="ct-ok" viewBox="0 0 84 84" aria-hidden="true">
+          <rect width="84" height="84" rx="26" fill="#9cf0c6" />
+          <path
+            d="M24 43l13 13 24-26"
+            fill="none"
+            stroke="#17131f"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <h3 className="tm-h2-s">{c.successTitle}</h3>
+        <p>{c.successText}</p>
         <button
           type="button"
           className="tm-btn tm-line self-start"
@@ -129,45 +153,80 @@ export function ContactForm({
 
   return (
     <form className="ct-form" onSubmit={handleSubmit(onSubmit)} noValidate>
-      <div className="fld">
-        <label htmlFor="clientName">{t.contact.form.name}</label>
-        <input type="text" autoComplete="name" {...field('clientName')} />
-        {errorOf('clientName')}
-      </div>
-      <div className="fld">
-        <label htmlFor="clientEmail">{t.contact.form.email}</label>
-        <input type="email" autoComplete="email" {...field('clientEmail')} />
-        {errorOf('clientEmail')}
-      </div>
-      <div className="fld">
-        <label htmlFor="clientPhone">{c.phone}</label>
-        <small id="clientPhone-hint">{c.phoneHint}</small>
-        <input type="tel" autoComplete="tel" {...field('clientPhone', true)} />
-        {errorOf('clientPhone')}
-      </div>
-      <div className="fld">
-        <label htmlFor="projectType">{t.contact.form.projectType}</label>
-        <select {...field('projectType')}>
-          {PROJECT_TYPES.map((type) => (
-            <option key={type} value={type}>
-              {t.contact.projectTypes[type]}
-            </option>
+      <header>
+        <h3 className="tm-h2-s">{c.formTitle}</h3>
+        <p>{c.formText}</p>
+      </header>
+
+      <fieldset className="fld">
+        <legend className="mb-3">{c.kind}</legend>
+        <div className="kinds">
+          {PROJECT_TYPES.map((type, i) => (
+            <label key={type}>
+              <input type="radio" value={type} {...register('projectType')} />
+              {type === 'other' ? <OtherIcon /> : <ServiceIcon index={i} />}
+              {c.kinds[type]}
+            </label>
           ))}
-        </select>
+        </div>
         {errorOf('projectType')}
-      </div>
-      {watch('projectType') === 'other' && (
+      </fieldset>
+      {kind === 'other' && (
         <div className="fld">
           <label htmlFor="otherType">{t.contact.form.otherType}</label>
-          <input type="text" {...field('otherType')} />
+          <input
+            type="text"
+            placeholder={t.contact.form.otherTypePlaceholder}
+            {...field('otherType')}
+          />
           {errorOf('otherType')}
         </div>
       )}
+
       <div className="fld">
         <label htmlFor="description">{c.need}</label>
-        <small id="description-hint">{c.needHint}</small>
-        <textarea rows={4} {...field('description', true)} />
+        <textarea rows={5} placeholder={c.examples[kind]} {...field('description', true)} />
+        <div className="flex justify-between gap-4">
+          <small id="description-hint">{c.needHint}</small>
+          <small className="fld-count" aria-hidden="true">
+            {description.length}/2000
+          </small>
+        </div>
         {errorOf('description')}
+      </div>
+
+      <div className="ct-two">
+        <div className="fld">
+          <label htmlFor="clientName">{t.contact.form.name}</label>
+          <input
+            type="text"
+            autoComplete="name"
+            placeholder={t.contact.form.namePlaceholder}
+            {...field('clientName')}
+          />
+          {errorOf('clientName')}
+        </div>
+        <div className="fld">
+          <label htmlFor="clientEmail">{t.contact.form.email}</label>
+          <input
+            type="email"
+            autoComplete="email"
+            placeholder={t.contact.form.emailPlaceholder}
+            {...field('clientEmail')}
+          />
+          {errorOf('clientEmail')}
+        </div>
+      </div>
+      <div className="fld">
+        <label htmlFor="clientPhone">{c.phone}</label>
+        <input
+          type="tel"
+          autoComplete="tel"
+          placeholder={t.contact.form.phonePlaceholder}
+          {...field('clientPhone', true)}
+        />
+        <small id="clientPhone-hint">{c.phoneHint}</small>
+        {errorOf('clientPhone')}
       </div>
 
       <SecurityCheck ref={turnstile} onToken={setToken} />

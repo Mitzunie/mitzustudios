@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react'
 import { useTranslations } from '@/hooks/useTranslations'
 import { SITE } from '@/shared/site'
+import { Arrow } from '@/components/navbar/NavIcons'
 import { useDoors } from './useDoors'
 
 export function HomeDoors() {
@@ -71,10 +72,13 @@ export function HomeDoors() {
           <div className="mz-shade" aria-hidden="true" />
           <div className="door-in h">
             <h2>
-              <img src="/mundos/mz.webp" alt="MZ Launcher" style={{ width: 'min(420px, 74vw)' }} />
+              <img src="/mundos/mz.webp" alt="MZ Launcher" className="mz-logo" />
             </h2>
-            <p className="door-soon">{h.soon}</p>
+            <p className="door-soon">{h.store}</p>
             <p>{h.launcher}</p>
+            <a href={SITE.launcher} className="tm-btn tm-mint">
+              {h.launcherCta}
+            </a>
             <p className="door-note">{h.launcherNote}</p>
           </div>
         </>
@@ -93,19 +97,26 @@ export function HomeDoors() {
           aria-label={door.name}
         >
           {door.back}
-          {open === i ? (
-            door.body
-          ) : (
-            <button
-              type="button"
-              className="door-shut"
-              onClick={() => go(i)}
-              aria-label={`${h.open} ${door.name}`}
-            >
-              {door.logo}
-              <span className="door-enter">{h.enter}</span>
-            </button>
-          )}
+          {/* Las dos caras siguen montadas: así una se desvanece mientras aparece la otra */}
+          <div className="door-body" inert={open !== i}>
+            {door.body}
+          </div>
+          <button
+            type="button"
+            className="door-shut"
+            onClick={() => go(i)}
+            inert={open === i}
+            aria-label={`${h.see} ${door.name}: ${h.taglines[i]}`}
+          >
+            {door.logo}
+            <span className="door-call">
+              <span className="door-tag">{h.taglines[i]}</span>
+              <span className="door-enter">
+                {h.see} <span>{door.name}</span>
+                <Arrow />
+              </span>
+            </span>
+          </button>
         </article>
       ))}
     </section>
